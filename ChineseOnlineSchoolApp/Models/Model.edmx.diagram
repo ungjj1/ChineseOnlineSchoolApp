@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="dbede315c69f40aa9a4b08560e95f57f" Name="Diagram1">
+        <EntityTypeShape EntityType="ChineseSchoolModel.Administration" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.Courses" Width="1.5" PointX="3.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.Lessons" Width="1.5" PointX="6" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.Payments" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.Schedule" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.StudentCourses" Width="1.5" PointX="6" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.Students" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChineseSchoolModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="6.75" IsExpanded="true" />
+        <AssociationConnector Association="ChineseSchoolModel.FK__Lessons__CourseI__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="ChineseSchoolModel.FK__StudentCo__Cours__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="ChineseSchoolModel.FK__Payments__Studen__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="ChineseSchoolModel.FK__Schedule__Studen__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="ChineseSchoolModel.FK__StudentCo__Stude__412EB0B6" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

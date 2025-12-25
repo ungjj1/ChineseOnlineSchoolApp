@@ -1,0 +1,107 @@
+<Window x:Class="ChineseOnlineSchoolApp.WindowsHomePage.ScheduleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Расписание" Height="650" Width="900" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F5F5F5" Offset="0"/>
+                <GradientStop Color="#E8E8E8" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        
+        <Border Background="White" CornerRadius="10" Margin="20" Padding="30">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,25">
+                    <materialDesign:PackIcon Kind="CalendarOutline" Width="32" Height="32" Foreground="#0A4684" Margin="0,0,15,0"/>
+                    <TextBlock Text="Расписание занятий" FontSize="24" FontWeight="Bold" Foreground="#0A4684" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Панель управления -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                    <Border Background="#F8FAFC" CornerRadius="10" Padding="15" BorderBrush="#E3E8EF" BorderThickness="1" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Ученик" FontSize="12" Foreground="#475569"/>
+                                <ComboBox x:Name="StudentCombo"
+                                          DisplayMemberPath="FullName"
+                                          SelectedValuePath="Id"
+                                          Height="38"
+                                          Padding="10,0"
+                                          BorderBrush="#CBD5E1"
+                                          BorderThickness="1"/>
+                                <TextBlock Text="Тема занятия" FontSize="12" Foreground="#475569" Margin="0,12,0,0"/>
+                                <TextBox x:Name="TopicTextBox" Height="38" Padding="10,0" BorderBrush="#CBD5E1" BorderThickness="1"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Дата" FontSize="12" Foreground="#475569"/>
+                                <DatePicker x:Name="DatePickerSchedule" Height="38"/>
+                                <TextBlock Text="Время (чч:мм)" FontSize="12" Foreground="#475569" Margin="0,12,0,0"/>
+                                <TextBox x:Name="TimeTextBox" Height="38" Padding="10,0" BorderBrush="#CBD5E1" BorderThickness="1" Text="10:00"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                <Button Content="Сохранить" Width="140" Height="38" Style="{StaticResource cdButton}" Click="BtnSave_Click"/>
+                                <Button Content="Сбросить" Width="140" Height="34" Margin="0,8,0,0" Style="{StaticResource cdButton}" Background="#94A3B8" Click="BtnResetForm_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox x:Name="CmbWeekFilter" Width="180" Height="35" Padding="10,0" BorderThickness="1" BorderBrush="#CCCCCC"
+                                  SelectionChanged="CmbWeekFilter_SelectionChanged">
+                            <ComboBoxItem Content="Текущая неделя" IsSelected="True"/>
+                            <ComboBoxItem Content="Следующая неделя"/>
+                            <ComboBoxItem Content="Все"/>
+                        </ComboBox>
+                        <Button Content="Обновить" Width="140" Height="35" Margin="10,0,0,0" Style="{StaticResource cdButton}"
+                                Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Календарь/Список занятий -->
+                <DataGrid Grid.Row="2" x:Name="ScheduleDataGrid" 
+                         AutoGenerateColumns="False" 
+                         IsReadOnly="True"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="All"
+                         BorderThickness="1"
+                         BorderBrush="#CCCCCC"
+                         SelectionMode="Single"
+                         SelectionChanged="ScheduleDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding LessonDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="120"/>
+                        <DataGridTextColumn Header="Время" Binding="{Binding LessonDate, StringFormat='{}{0:HH:mm}'}" Width="100"/>
+                        <DataGridTextColumn Header="Ученик" Binding="{Binding StudentName}" Width="*"/>
+                        <DataGridTextColumn Header="Тема" Binding="{Binding Topic}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Кнопки -->
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Content="Удалить" Width="120" Height="40" Style="{StaticResource cdButton}" Background="#EF4444"
+                            Click="BtnDelete_Click" Margin="0,0,10,0"/>
+                    <Button Content="Закрыть" Width="120" Height="40" Style="{StaticResource cdButton}" 
+                            Background="#95A5A6" Click="BtnClose_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+

@@ -1,0 +1,146 @@
+﻿<Page x:Class="ChineseOnlineSchoolApp.Pages.PaymentsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:ChineseOnlineSchoolApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="640" d:DesignWidth="1060"
+      Title="Платежи">
+
+    <Page.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F4F6F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="20" Orientation="Vertical">
+            <TextBlock Text="Финансы" FontSize="26" FontWeight="Bold" Foreground="#1F2A37"/>
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Border Style="{StaticResource Card}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="За месяц" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding RevenueMonth, StringFormat={}{0:N0} ₽}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="поступило" Foreground="#10B981" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="Ожидание" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding PendingAmount, StringFormat={}{0:N0} ₽}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding PendingCount, StringFormat={}{0} платеж(ей)}" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="Средний чек" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding AveragePayment, StringFormat={}{0:N0} ₽}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="по завершенным" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource cdButton}" Width="200" Height="70"
+                        Margin="20,0,0,0" Click="AddPayment_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <materialDesign:PackIcon Kind="CashPlus" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Добавить" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox Width="200" Height="36" Padding="10,0" Margin="0,0,10,0"
+                                 Text="{Binding PaymentSearch, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="Ученик или курс"/>
+                        <ComboBox Width="150" Height="36" Margin="0,0,10,0"
+                                  ItemsSource="{Binding StatusOptions}"
+                                  SelectedItem="{Binding PaymentStatusFilter}"/>
+                        <ComboBox Width="150" Height="36"
+                                  ItemsSource="{Binding MethodOptions}"
+                                  SelectedItem="{Binding PaymentMethodFilter}"/>
+                        <DatePicker Width="150" Height="36" Margin="10,0,10,0"
+                                    SelectedDate="{Binding DateFrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    materialDesign:HintAssist.Hint="С даты"/>
+                        <DatePicker Width="150" Height="36"
+                                    SelectedDate="{Binding DateTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    materialDesign:HintAssist.Hint="По дату"/>
+                        <Button Content="Сброс" Width="90" Height="36" Style="{StaticResource cdButton}" Click="ResetFilters_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding PaymentsView}"
+                              SelectedItem="{Binding SelectedPayment}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              BorderThickness="0"
+                              AlternatingRowBackground="#F8FAFC">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ученик" Binding="{Binding StudentName}" Width="*" />
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:N0} ₽}" Width="120" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding PaymentDate, StringFormat={}{0:dd.MM.yyyy}}" Width="130" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120" />
+                            <DataGridTextColumn Header="Метод" Binding="{Binding Method}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Grid.Column="1">
+                <StackPanel>
+                    <TextBlock Text="Детали платежа" FontSize="20" FontWeight="Bold" Margin="0,0,0,14"/>
+                    <TextBlock Text="{Binding SelectedPayment.StudentName}" FontSize="18" FontWeight="SemiBold"/>
+
+                    <StackPanel Margin="0,16,0,10">
+                        <TextBlock Text="Сумма" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedPayment.Amount, StringFormat={}{0:N0} ₽}" FontSize="20" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Дата" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedPayment.PaymentDate, StringFormat={}{0:dd MMMM yyyy}}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Статус" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedPayment.Status}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Метод оплаты" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedPayment.Method}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Отметить оплаченным" Width="190" Height="40" Style="{StaticResource cdButton}" Click="MarkPaid_Click" Margin="0,0,10,0"/>
+                        <Button Content="Квитанция" Width="120" Height="40" Style="{StaticResource cdButton}" Background="#334155" Click="ExportReceipt_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

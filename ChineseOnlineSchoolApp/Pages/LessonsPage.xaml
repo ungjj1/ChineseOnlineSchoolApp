@@ -1,0 +1,173 @@
+﻿<Page x:Class="ChineseOnlineSchoolApp.Pages.LessonsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:ChineseOnlineSchoolApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="640" d:DesignWidth="1060"
+      Title="Уроки">
+
+    <Page.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F4F6F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="20" Orientation="Vertical">
+            <TextBlock Text="Расписание уроков" FontSize="26" FontWeight="Bold" Foreground="#1F2A37"/>
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Border Style="{StaticResource Card}" Width="220">
+                    <StackPanel>
+                        <TextBlock Text="Ближайший урок" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding NextLessonTime}" FontSize="24" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding NextLessonTitle}" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="220">
+                    <StackPanel>
+                        <TextBlock Text="Занятий на неделе" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding LessonsThisWeek}" FontSize="32" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="Запланировано" Foreground="#10B981" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Width="220">
+                    <StackPanel>
+                        <TextBlock Text="Учебные часы" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding HoursThisWeek}" FontSize="32" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="За выбранный период" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource cdButton}" Width="170" Height="70"
+                        Margin="20,0,0,0" Click="AddLesson_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <materialDesign:PackIcon Kind="CalendarPlus" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Добавить" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Filters -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBox Width="220" Height="38" Padding="10,0" Margin="0,0,12,0"
+                                 Text="{Binding LessonSearch, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="Студент или курс"/>
+                        <DatePicker Width="160" Height="38" Margin="0,0,12,0"
+                                    SelectedDate="{Binding SelectedDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <ComboBox Width="160" Height="38"
+                                  ItemsSource="{Binding LessonStatusOptions}"
+                                  SelectedItem="{Binding LessonStatusFilter}"
+                                  Margin="0,0,12,0"/>
+                        <Button Content="Очистить" Width="110" Height="38" Style="{StaticResource cdButton}" Click="ResetFilters_Click"/>
+                    </StackPanel>
+
+                    <ListView Grid.Row="1"
+                              ItemsSource="{Binding LessonsView}"
+                              SelectedItem="{Binding SelectedLesson}"
+                              BorderThickness="0"
+                              Background="Transparent">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="5,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="120"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding LessonDate, StringFormat={}{0:dddd}}" FontWeight="SemiBold" Foreground="#0F172A"/>
+                                            <TextBlock Text="{Binding LessonDate, StringFormat={}{0:dd MMMM}}" Foreground="#475569" FontSize="12"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Topic}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding CourseName}" Foreground="#475569" FontSize="12"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{Binding StudentName}"/>
+                                            <TextBlock Text="{Binding Teacher}" Foreground="#475569" FontSize="12"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding LessonDate, StringFormat={}{0:HH:mm}}" FontSize="20" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Status}" Foreground="#10B981" FontSize="12"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Grid.Column="1">
+                <StackPanel>
+                    <TextBlock Text="Детали урока" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="{Binding SelectedLesson.Topic}" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding SelectedLesson.CourseName}" Foreground="#475569" FontSize="12" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <UniformGrid Columns="2" Margin="0,10,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Дата" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock Text="{Binding SelectedLesson.LessonDate, StringFormat={}{0:dd MMMM}}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Время" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock Text="{Binding SelectedLesson.LessonDate, StringFormat={}{0:HH:mm}}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Длительность" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock Text="{Binding SelectedLesson.Duration, StringFormat={}{0:%h}ч {0:%m}м}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Статус" Foreground="#94A3B8" FontSize="12"/>
+                            <TextBlock Text="{Binding SelectedLesson.Status}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <StackPanel Margin="0,10,0,10">
+                        <TextBlock Text="Ученики" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedLesson.StudentName}" FontSize="14"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Преподаватель" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedLesson.Teacher}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Завершить" Width="130" Height="40" Style="{StaticResource cdButton}" Click="CompleteLesson_Click" Margin="0,0,10,0"/>
+                        <Button Content="Перенести" Width="130" Height="40" Style="{StaticResource cdButton}" Background="#334155" Click="RescheduleLesson_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

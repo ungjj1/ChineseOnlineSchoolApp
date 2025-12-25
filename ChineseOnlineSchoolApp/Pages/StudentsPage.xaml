@@ -1,0 +1,151 @@
+﻿<Page x:Class="ChineseOnlineSchoolApp.Pages.StudentsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:ChineseOnlineSchoolApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="640" d:DesignWidth="1060"
+      Title="Студенты">
+
+    <Page.Resources>
+        <Style x:Key="InfoCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F4F6F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="20" Orientation="Vertical">
+            <TextBlock Text="Ученики" FontSize="26" FontWeight="Bold" Foreground="#1F2A37"/>
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Border Style="{StaticResource InfoCard}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="Всего" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding TotalStudents}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="аккаунтов" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource InfoCard}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="Активных" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding ActiveStudents}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="на занятиях" Foreground="#10B981" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource InfoCard}" Width="200">
+                    <StackPanel>
+                        <TextBlock Text="Новых за 30 дней" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding NewStudents30}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="зарегистрированы" Foreground="#475569" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource InfoCard}" Width="230">
+                    <StackPanel>
+                        <TextBlock Text="Баланс" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding OutstandingBalance, StringFormat={}{0:N0} ₽}" FontSize="30" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="ожидает оплаты" Foreground="#EF4444" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource cdButton}" Width="200" Height="70"
+                        Margin="20,0,0,0" Click="AddStudent_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <materialDesign:PackIcon Kind="AccountPlusOutline" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Добавить" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- students list -->
+            <Border Style="{StaticResource InfoCard}" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox Width="220" Height="36" Padding="10,0" Margin="0,0,10,0"
+                                 Text="{Binding StudentSearch, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="ФИО или телефон"/>
+                        <ComboBox Width="150" Height="36" Margin="0,0,10,0"
+                                  ItemsSource="{Binding LevelOptions}"
+                                  SelectedItem="{Binding StudentLevelFilter}"/>
+                        <ComboBox Width="150" Height="36"
+                                  ItemsSource="{Binding StatusOptions}"
+                                  SelectedItem="{Binding StudentStatusFilter}"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding StudentsView}"
+                              SelectedItem="{Binding SelectedStudent}"
+                              AutoGenerateColumns="False"
+                              HeadersVisibility="Column"
+                              CanUserAddRows="False"
+                              BorderThickness="0"
+                              AlternatingRowBackground="#F8FAFC">
+                        <DataGrid.Columns>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding FullName}" Width="2*"/>
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="2*"/>
+                        <DataGridTextColumn Header="Уровень" Binding="{Binding Level}" Width="*" />
+                        <DataGridTextColumn Header="Уроков" Binding="{Binding LessonsCompleted}" Width="*" />
+                        <DataGridTextColumn Header="Оплачено" Binding="{Binding TotalPayments, StringFormat={}{0:N0} ₽}" Width="*" />
+                        <DataGridTextColumn Header="Регистрация" Binding="{Binding RegistrationDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- details -->
+            <Border Style="{StaticResource InfoCard}" Grid.Column="1">
+                <StackPanel>
+                    <TextBlock Text="Карточка ученика" FontSize="20" FontWeight="Bold" Margin="0,0,0,14"/>
+                    <TextBlock Text="{Binding SelectedStudent.FullName}" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding SelectedStudent.Level}" Foreground="#475569" FontSize="12"/>
+
+                    <StackPanel Margin="0,16,0,10">
+                        <TextBlock Text="Текущий курс" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedStudent.ActiveCourse}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Контакты" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedStudent.Phone}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Уроков завершено" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedStudent.LessonsCompleted}" FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Баланс" Foreground="#94A3B8" FontSize="12"/>
+                        <TextBlock Text="{Binding SelectedStudent.Balance, StringFormat={}{0:N0} ₽}" FontSize="20" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Напомнить об оплате" Width="180" Height="40" Style="{StaticResource cdButton}" Click="RemindPayment_Click" Margin="0,0,10,0"/>
+                        <Button Content="Профиль" Width="120" Height="40" Style="{StaticResource cdButton}" Background="#334155" Click="OpenProfile_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
